@@ -49,7 +49,7 @@ function home() {
     <button type="button" class="tawqcard" data-go="voice"><span class="sorb sm ${V.listen ? 'on' : ''}" aria-hidden="true"><i></i></span><span class="ct"><b>${esc(t('talkT'))}</b><small>${esc(t('talkS'))}</small></span><span class="tc-state">${esc(V.listen ? t('listeningV') : t('tapSpeak'))}</span></button>
     <div class="group">
       ${row({ attrs: 'data-go="mine"', icon: IC.list, bg: '#FFB000', title: t('navMine'), sub: last ? `${last.id} · ${t('st_' + last.status)}` : t('none'), value: R.mine.length ? String(R.mine.length) : '' })}
-      ${row({ tag: 'a', attrs: 'href="tel:911"', icon: IC.phone, bg: '#E5484D', title: '911', sub: t('emerg') })}
+      ${row({ tag: 'a', attrs: 'href="tel:911"', icon: IC.phone, bg: '#C8472C', title: '911', sub: t('emerg') })}
       ${row({ tag: 'a', attrs: 'href="tel:994"', icon: IC.phone, bg: '#1d1606', title: '994', sub: 'Border Guard · حرس الحدود' })}
     </div>
     <p class="footnote">${esc(t('live'))}</p>
@@ -70,7 +70,7 @@ function where() {
     <button type="button" class="pbtn" id="wok">${esc(t('confirmLoc'))}</button>
   </div>`;
 }
-const EVC = { mob: '#E5484D', swimmer: '#2FA0C6', diver: '#1C4E75', boat: '#F5A524', jetski: '#7C66DC', other: '#8E8E93' };
+const EVC = { mob: '#C8472C', swimmer: '#105EDD', diver: '#0B3075', boat: '#F5A524', jetski: '#7C66DC', other: '#8E8E93' };
 function what() {
   return head(t('whatT'), 'where', 2) + `<div class="r-scroll"><div class="r-pad"><div class="group">${EVK.map((k) => `<button type="button" class="cell" data-ev="${k}" aria-pressed="${R.f.event === k}"><span class="ci" style="background:${EVC[k]}">${svg(IC[k], 20)}</span><span class="ct"><b>${esc(t('ev_' + k))}</b></span>${R.f.event === k ? `<span class="ccheck">${svg(IC.check, 20)}</span>` : `<span class="cchev">${svg(IC.chev, 16)}</span>`}</button>`).join('')}</div></div></div>`;
 }
@@ -204,7 +204,7 @@ function mountWhere() {
     if (map.getSource('wcirc')) map.getSource('wcirc').setData(T.geoCircle(f.lat, f.lon, f.radius));
     const el = $('wcoord'); if (el) el.textContent = f.lat.toFixed(4) + ', ' + f.lon.toFixed(4) + '  ·  ±' + rLabel(f.radius) + '  ·  z' + map.getZoom().toFixed(1);
   };
-  map.on('load', () => { map.addSource('wcirc', { type: 'geojson', data: T.geoCircle(22.6, 39.4, f.radius) }); map.addLayer({ id: 'wcirc-f', type: 'fill', source: 'wcirc', paint: { 'fill-color': '#F5C542', 'fill-opacity': 0.18 } }); map.addLayer({ id: 'wcirc-l', type: 'line', source: 'wcirc', paint: { 'line-color': '#c99a24', 'line-width': 2 } }); upd(); });
+  map.on('load', () => { map.addSource('wcirc', { type: 'geojson', data: T.geoCircle(22.6, 39.4, f.radius) }); map.addLayer({ id: 'wcirc-f', type: 'fill', source: 'wcirc', paint: { 'fill-color': '#F8DE3C', 'fill-opacity': 0.18 } }); map.addLayer({ id: 'wcirc-l', type: 'line', source: 'wcirc', paint: { 'line-color': '#105EDD', 'line-width': 2 } }); upd(); });
   map.on('move', upd);
   map.on('click', (e) => map.flyTo({ center: e.lngLat, zoom: Math.max(map.getZoom(), 12.5), duration: 700 }));
 }
@@ -216,8 +216,8 @@ function mountMini(id, r, opts = {}) {
   map.on('load', () => {
     if (lat == null) return;
     map.addSource('lkp', { type: 'geojson', data: T.geoCircle(lat, lon, rad || 500) });
-    map.addLayer({ id: 'lkp-f', type: 'fill', source: 'lkp', paint: { 'fill-color': '#F5C542', 'fill-opacity': 0.16 } });
-    map.addLayer({ id: 'lkp-l', type: 'line', source: 'lkp', paint: { 'line-color': '#c99a24', 'line-width': 2 } });
+    map.addLayer({ id: 'lkp-f', type: 'fill', source: 'lkp', paint: { 'fill-color': '#F8DE3C', 'fill-opacity': 0.16 } });
+    map.addLayer({ id: 'lkp-l', type: 'line', source: 'lkp', paint: { 'line-color': '#105EDD', 'line-width': 2 } });
     new maplibregl.Marker({ element: pinEl(), anchor: 'bottom' }).setLngLat([lon, lat]).addTo(map);
     if (opts.live && r && r.sim) liveLayer(map, r);
   });
@@ -226,10 +226,10 @@ function mountMini(id, r, opts = {}) {
 function liveLayer(map, r0) {
   const mdl = T.simModel(r0.sim);
   map.addSource('sarea', { type: 'geojson', data: T.FC([{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: mdl.areaCorners.map((xy) => mdl.toLL(xy).reverse()) } }]) });
-  map.addLayer({ id: 'sarea', type: 'line', source: 'sarea', paint: { 'line-color': '#1C4E75', 'line-width': 2, 'line-dasharray': [3, 2] } });
+  map.addLayer({ id: 'sarea', type: 'line', source: 'sarea', paint: { 'line-color': '#0B3075', 'line-width': 2, 'line-dasharray': [3, 2] } });
   map.addSource('strail', { type: 'geojson', data: T.FC([]) });
-  map.addLayer({ id: 'strail', type: 'line', source: 'strail', paint: { 'line-color': '#2FA0C6', 'line-width': 2 } });
-  const mks = mdl.drones.map(() => { const el = document.createElement('div'); el.className = 'drone-mk'; el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2l7 19-7-4-7 4z" fill="#2FA0C6" stroke="#061826" stroke-width="1.5"/></svg>'; return new maplibregl.Marker({ element: el, rotationAlignment: 'map' }).setLngLat([0, 0]).addTo(map); });
+  map.addLayer({ id: 'strail', type: 'line', source: 'strail', paint: { 'line-color': '#105EDD', 'line-width': 2 } });
+  const mks = mdl.drones.map(() => { const el = document.createElement('div'); el.className = 'drone-mk'; el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2l7 19-7-4-7 4z" fill="#105EDD" stroke="#061826" stroke-width="1.5"/></svg>'; return new maplibregl.Marker({ element: el, rotationAlignment: 'map' }).setLngLat([0, 0]).addTo(map); });
   let fitted = false;
   const step = () => {
     const r = T.store.get(r0.id); if (!r || !r.sim) return;

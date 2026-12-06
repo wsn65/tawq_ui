@@ -7,8 +7,8 @@ T.KSA_BOUNDS = [[34.4, 16.2], [55.8, 32.3]];
 const geo = {};
 const loadJSON = (n) => (geo[n] = geo[n] || fetch('data/' + n + '.json').then((r) => r.json()).catch(() => null));
 T.MapStyles = {
-  dark: { img: 'basemap_dark.jpg', land: '#123049', bg: '#061826', coast: '#58C9F3', coastW: 0.9, border: '#BDE5FF', prov: '#2FA0C6', road: '#2FA0C6', roadMinor: '#1C4E75', lbl: 'lbl-dark', sky: '#0b2a40', horizon: '#1C4E75' },
-  light: { img: 'basemap.jpg', land: '#efe6d3', bg: '#9cc9e3', coast: '#1C4E75', coastW: 0.8, border: '#1C4E75', prov: '#2FA0C6', road: '#c98a2b', roadMinor: '#ffffff', lbl: 'lbl-light', sky: '#BDE5FF', horizon: '#eaf6ff' }
+  dark: { img: 'basemap_dark.jpg', land: '#123049', bg: '#061826', coast: '#58ACF4', coastW: 0.9, border: '#CFE4FB', prov: '#105EDD', road: '#105EDD', roadMinor: '#0B3075', lbl: 'lbl-dark', sky: '#0b2a40', horizon: '#0B3075' },
+  light: { img: 'basemap.jpg', land: '#efe6d3', bg: '#9cc9e3', coast: '#0B3075', coastW: 0.8, border: '#0B3075', prov: '#105EDD', road: '#c98a2b', roadMinor: '#ffffff', lbl: 'lbl-light', sky: '#CFE4FB', horizon: '#eaf6ff' }
 };
 T.makeMap = (container, opts = {}) => {
   const st = T.MapStyles[opts.theme || 'dark'];
@@ -27,7 +27,7 @@ T.makeMap = (container, opts = {}) => {
       layers: [
         { id: 'bg', type: 'background', paint: { 'background-color': st.bg } },
         { id: 'img', type: 'raster', source: 'img', paint: { 'raster-fade-duration': 0, 'raster-resampling': 'linear' } },
-        { id: 'hill', type: 'hillshade', source: 'hs', paint: { 'hillshade-exaggeration': opts.theme === 'light' ? 0.25 : 0.35, 'hillshade-shadow-color': '#061826', 'hillshade-highlight-color': opts.theme === 'light' ? '#ffffff' : '#58C9F3', 'hillshade-accent-color': '#1C4E75' } }
+        { id: 'hill', type: 'hillshade', source: 'hs', paint: { 'hillshade-exaggeration': opts.theme === 'light' ? 0.25 : 0.35, 'hillshade-shadow-color': '#061826', 'hillshade-highlight-color': opts.theme === 'light' ? '#ffffff' : '#58ACF4', 'hillshade-accent-color': '#0B3075' } }
       ]
     }
   });

@@ -13,7 +13,7 @@ const IC = {
   wind: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>', wave: '<path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>', temp: '<path d="M10 14V4a2 2 0 1 1 4 0v10a4 4 0 1 1-4 0z"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', current: '<path d="M4 12h12M12 6l6 6-6 6"/>'
 };
 const ico = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || IC.other}</svg>`;
-const LVC = { critical: '#FF6B6B', high: '#F5C542', medium: '#58C9F3', low: '#BDE5FF' };
+const LVC = { critical: '#C8472C', high: '#F8DE3C', medium: '#58ACF4', low: '#CFE4FB' };
 const evLabel = (r) => (T.EVENTS[r.event] || T.EVENTS.other).label;
 
 /* ---------- routing ---------- */
@@ -42,16 +42,16 @@ function initMap() {
     T.ensureSource(m, 'prob', T.FC([]));
     m.addLayer({ id: 'prob', type: 'fill-extrusion', source: 'prob', paint: { 'fill-extrusion-color': ['get', 'c'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': 0, 'fill-extrusion-opacity': 0.6 } });
     T.ensureSource(m, 'area', T.FC([]));
-    m.addLayer({ id: 'area-fill', type: 'fill', source: 'area', filter: ['==', ['get', 'k'], 'area'], paint: { 'fill-color': '#F5C542', 'fill-opacity': 0.06 } });
-    m.addLayer({ id: 'area-line', type: 'line', source: 'area', filter: ['in', ['get', 'k'], ['literal', ['area', 'preview']]], paint: { 'line-color': '#F5C542', 'line-width': 2, 'line-dasharray': [3, 2] } });
-    m.addLayer({ id: 'lkp-area', type: 'line', source: 'area', filter: ['==', ['get', 'k'], 'lkp'], paint: { 'line-color': '#BDE5FF', 'line-width': 1.5, 'line-dasharray': [1, 2] } });
+    m.addLayer({ id: 'area-fill', type: 'fill', source: 'area', filter: ['==', ['get', 'k'], 'area'], paint: { 'fill-color': '#F8DE3C', 'fill-opacity': 0.06 } });
+    m.addLayer({ id: 'area-line', type: 'line', source: 'area', filter: ['in', ['get', 'k'], ['literal', ['area', 'preview']]], paint: { 'line-color': '#F8DE3C', 'line-width': 2, 'line-dasharray': [3, 2] } });
+    m.addLayer({ id: 'lkp-area', type: 'line', source: 'area', filter: ['==', ['get', 'k'], 'lkp'], paint: { 'line-color': '#CFE4FB', 'line-width': 1.5, 'line-dasharray': [1, 2] } });
     m.addLayer({ id: 'drift', type: 'line', source: 'area', filter: ['==', ['get', 'k'], 'drift'], paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-dasharray': [1, 1.5] } });
     T.ensureSource(m, 'plan', T.FC([]));
-    m.addLayer({ id: 'plan', type: 'line', source: 'plan', paint: { 'line-color': '#BDE5FF', 'line-width': 1, 'line-opacity': 0.35, 'line-dasharray': [2, 3] } });
+    m.addLayer({ id: 'plan', type: 'line', source: 'plan', paint: { 'line-color': '#CFE4FB', 'line-width': 1, 'line-opacity': 0.35, 'line-dasharray': [2, 3] } });
     T.ensureSource(m, 'cov', T.FC([]));
-    m.addLayer({ id: 'cov', type: 'line', source: 'cov', layout: { 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-color': '#58C9F3', 'line-opacity': 0.22, 'line-width': ['get', 'w'] } });
+    m.addLayer({ id: 'cov', type: 'line', source: 'cov', layout: { 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-color': '#58ACF4', 'line-opacity': 0.22, 'line-width': ['get', 'w'] } });
     T.ensureSource(m, 'trail', T.FC([]));
-    m.addLayer({ id: 'trail', type: 'line', source: 'trail', paint: { 'line-color': '#58C9F3', 'line-width': 1.6, 'line-opacity': 0.9 } });
+    m.addLayer({ id: 'trail', type: 'line', source: 'trail', paint: { 'line-color': '#58ACF4', 'line-width': 1.6, 'line-opacity': 0.9 } });
     T.ensureSource(m, 'cases', T.FC([]));
     m.addLayer({ id: 'cases-halo', type: 'circle', source: 'cases', paint: { 'circle-radius': ['case', ['get', 'sel'], 22, 14], 'circle-color': ['get', 'c'], 'circle-opacity': 0.18, 'circle-pitch-alignment': 'map' } });
     m.addLayer({ id: 'cases-core', type: 'circle', source: 'cases', paint: { 'circle-radius': ['case', ['get', 'sel'], 8, 6], 'circle-color': ['get', 'c'], 'circle-stroke-color': ['case', ['get', 'sel'], '#ffffff', '#061826'], 'circle-stroke-width': 2.5, 'circle-opacity': ['case', ['get', 'act'], 1, 0.45] } });
@@ -123,7 +123,7 @@ function renderCond(r) {
     <div class="cond">${ico('wind', 22)}<div><b>${c.windKt} kt</b><small>Wind from ${T.dirName(c.windFrom)} · BF ${bf}</small></div></div>
     <div class="cond">${ico('current', 22)}<div><b>${c.curKn} kn</b><small>Current to ${T.dirName(c.curTo)}</small></div></div>
     <div class="cond">${ico('temp', 22)}<div><b>${c.waterC} °C</b><small>Water · ${esc(T.survival(c.waterC).split(' (')[0])}</small></div></div>
-    <div class="cond">${ico('drone', 22)}<div><b style="color:${flyOk ? '#5fe0b5' : '#FF6B6B'}">${flyOk ? 'Fly' : 'No-fly'}</b><small>Drone limit 30 kt</small></div></div>
+    <div class="cond">${ico('drone', 22)}<div><b style="color:${flyOk ? '#5fe0b5' : '#C8472C'}">${flyOk ? 'Fly' : 'No-fly'}</b><small>Drone limit 30 kt</small></div></div>
   </div>
   <p class="fine">Waves ${T.waveHeight(c.windKt)} m · ${T.BF_NAME[bf]} · ${light}</p>
   ${r && r.lat != null ? `<details class="more" data-more="cond" ${P.more && P.more.cond ? 'open' : ''}><summary>Edit observed conditions</summary><form class="edit-cond" id="cond-form"><label>Wind kt<input name="windKt" type="number" min="0" max="80" value="${c.windKt}"></label><label>From °<input name="windFrom" type="number" min="0" max="359" step="5" value="${c.windFrom}"></label><label>Visibility km<input name="visKm" type="number" min="0" max="30" step="0.5" value="${c.visKm}"></label><label>Current kn<input name="curKn" type="number" min="0" max="5" step="0.1" value="${c.curKn}"></label><label>To °<input name="curTo" type="number" min="0" max="359" step="5" value="${c.curTo}"></label><label>Water °C<input name="waterC" type="number" min="0" max="36" step="0.5" value="${c.waterC}"></label></form><p class="fine">Typical values for the area and month until you enter observed ones; they feed drift, sea state and detection odds.</p></details>` : ''}`;
@@ -208,7 +208,7 @@ function renderKpis(list) {
   const times = list.map((r) => { const u = (r.updates || []).find((x) => x.s === 'dispatched'); return u ? (u.t - r.createdAt) / 60000 : null; }).filter((x) => x != null).sort((a, b) => a - b);
   const med = times.length ? times[Math.floor(times.length / 2)] : null;
   const found = list.filter((r) => r.status === 'found' && Date.now() - r.createdAt < 864e5).length;
-  const k = [['crit', '#FF6B6B', act.length, 'Active cases', `${crit} critical`], ['alert', '#F5C542', act.filter((r) => r.status === 'new').length, 'Awaiting review', 'confirm to dispatch'], ['drone', '#58C9F3', `${air}/${T.FLEET.length}`, 'Drones airborne', `${T.BASES.length} bases`], ['clock', '#2FA0C6', med == null ? '–' : Math.round(med) + 'm', 'Report → launch', 'median'], ['life', '#5fe0b5', found, 'Found today', 'last 24 h']];
+  const k = [['crit', '#C8472C', act.length, 'Active cases', `${crit} critical`], ['alert', '#F8DE3C', act.filter((r) => r.status === 'new').length, 'Awaiting review', 'confirm to dispatch'], ['drone', '#58ACF4', `${air}/${T.FLEET.length}`, 'Drones airborne', `${T.BASES.length} bases`], ['clock', '#105EDD', med == null ? '–' : Math.round(med) + 'm', 'Report → launch', 'median'], ['life', '#5fe0b5', found, 'Found today', 'last 24 h']];
   $('kpis').innerHTML = k.slice(0, 4).map(([i, c, v, l, n]) => `<div class="kpi"><span class="ki" style="color:${c};background:${c}1f">${ico(i, 20)}</span><div><b>${v}</b><small>${l}</small><br><em>${n}</em></div></div>`).join('');
   const nn = act.filter((r) => r.status === 'new').length;
   $('nav-new').hidden = !nn; $('nav-new').textContent = nn; $('bell-n').hidden = !nn;
@@ -304,7 +304,7 @@ function probCells(r, mdl, simT, pl) {
   let pos = 0, maxPost = 0;
   const post = prior.map((v, k) => { const pod = 1 - Math.exp(-cov[k]); pos += v * pod; const q = v * (1 - pod); if (q > maxPost) maxPost = q; return q; });
   const maxPrior = Math.max(...prior);
-  const ramp = (x) => x > 0.75 ? '#F5C542' : x > 0.5 ? '#9fd07a' : x > 0.3 ? '#58C9F3' : x > 0.12 ? '#2FA0C6' : '#1C4E75';
+  const ramp = (x) => x > 0.75 ? '#F8DE3C' : x > 0.5 ? '#9fd07a' : x > 0.3 ? '#58ACF4' : x > 0.12 ? '#105EDD' : '#0B3075';
   const feats = [];
   for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) {
     const k = i * G + j, a0 = -R + i * cs + cs * 0.06, a1 = -R + (i + 1) * cs - cs * 0.06, c0 = -R + j * cs + cs * 0.06, c1 = -R + (j + 1) * cs - cs * 0.06;
@@ -359,9 +359,9 @@ function updateSimLayers() {
       /* drone marker */
       const key = 'd:' + d.id; live.add(key);
       let mk = P.markers.get(key);
-      if (!mk) { const el = document.createElement('div'); el.className = 'mk-drone'; el.innerHTML = droneSvg('#58C9F3') + '<b></b>'; el.onclick = () => { P.feedDrone = d.id; select(r.id, true); }; mk = new maplibregl.Marker({ element: el }).setLngLat([0, 0]).addTo(m); P.markers.set(key, mk); }
+      if (!mk) { const el = document.createElement('div'); el.className = 'mk-drone'; el.innerHTML = droneSvg('#58ACF4') + '<b></b>'; el.onclick = () => { P.feedDrone = d.id; select(r.id, true); }; mk = new maplibregl.Marker({ element: el }).setLngLat([0, 0]).addTo(m); P.markers.set(key, mk); }
       const ll = mdl.toLL(ps.xy); mk.setLngLat([ll[1], ll[0]]); mk.getElement().querySelector('svg').style.transform = `rotate(${ps.hdg - m.getBearing()}deg)`; mk.getElement().querySelector('b').textContent = d.id + (ps.mode === 'landed' ? ' ✓' : '');
-      mk.getElement().querySelector('path').setAttribute('fill', ps.mode === 'search' ? '#58C9F3' : ps.mode === 'landed' ? '#7FA3BF' : '#BDE5FF');
+      mk.getElement().querySelector('path').setAttribute('fill', ps.mode === 'search' ? '#58ACF4' : ps.mode === 'landed' ? '#7FA3BF' : '#CFE4FB');
     });
     /* detections */
     mdl.events.forEach((e, k) => {
@@ -455,8 +455,8 @@ function drawFeed(cv, ft, big) {
     if (sx < -60 || sy < -60 || sx > W + 60 || sy > H + 60) return;
     g.save(); g.translate(sx, sy);
     if (ob.cls === 'boat') { g.rotate(((ob.hdg || 0) - ps.hdg) * Math.PI / 180); const L = 9 * m2p, B = 3 * m2p; g.fillStyle = '#f4f1ea'; g.beginPath(); g.moveTo(0, -L / 2); g.lineTo(B / 2, -L / 6); g.lineTo(B / 2, L / 2); g.lineTo(-B / 2, L / 2); g.lineTo(-B / 2, -L / 6); g.closePath(); g.fill(); g.fillStyle = '#b8644a'; g.fillRect(-B / 3, -L / 10, (2 * B) / 3, L / 3); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = dpr; g.beginPath(); g.moveTo(-B / 2, L / 2); g.lineTo(-B, L * 1.1); g.moveTo(B / 2, L / 2); g.lineTo(B, L * 1.1); g.stroke(); }
-    else if (ob.cls === 'jetski') { g.rotate(((ob.hdg || 0) - ps.hdg) * Math.PI / 180); const L = 3.2 * m2p, B = 1.2 * m2p; g.fillStyle = '#F5C542'; g.beginPath(); g.ellipse(0, 0, B / 2, L / 2, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#061826'; g.fillRect(-B / 4, -L / 8, B / 2, L / 4); }
-    else if (ob.cls === 'buoy') { const r0 = 0.9 * m2p; g.fillStyle = '#e5484d'; g.beginPath(); g.arc(0, 0, r0, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, r0 * 0.3); g.stroke(); }
+    else if (ob.cls === 'jetski') { g.rotate(((ob.hdg || 0) - ps.hdg) * Math.PI / 180); const L = 3.2 * m2p, B = 1.2 * m2p; g.fillStyle = '#F8DE3C'; g.beginPath(); g.ellipse(0, 0, B / 2, L / 2, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#061826'; g.fillRect(-B / 4, -L / 8, B / 2, L / 4); }
+    else if (ob.cls === 'buoy') { const r0 = 0.9 * m2p; g.fillStyle = '#C8472C'; g.beginPath(); g.arc(0, 0, r0, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = Math.max(1, r0 * 0.3); g.stroke(); }
     else { const r0 = Math.max(1.5, 0.32 * m2p); for (let k = 1; k <= 3; k++) { g.strokeStyle = `rgba(255,255,255,${0.22 / k})`; g.lineWidth = dpr; g.beginPath(); g.arc(0, 0, r0 * (1.6 + k * 0.9 + ((time * 0.6) % 1)), 0, Math.PI * 2); g.stroke(); } if (ob.vest !== false && (ob.vest || mdl.p.obj === 'piw_vest')) { g.fillStyle = '#ff7a3d'; g.beginPath(); g.arc(0, 0, r0 * 1.7, 0, Math.PI * 2); g.fill(); } g.fillStyle = '#3b2a1e'; g.beginPath(); g.arc(0, 0, r0, 0, Math.PI * 2); g.fill(); }
     g.restore();
   });
@@ -468,7 +468,7 @@ function drawFeed(cv, ft, big) {
     const [sx, sy] = toScr(xy); if (sx < 0 || sy < 0 || sx > W || sy > H) return;
     const sz = e.cls === 'boat' ? 11 : e.cls === 'jetski' ? 4.5 : e.cls === 'buoy' ? 3 : 2.6;
     if (e.fp) box(xy, sz, '#8fb3cf', `swimmer ${e.conf.toFixed(2)} · below 0.50`, true);
-    else box(xy, sz, e.target && e.cls === 'swimmer' ? '#FF6B6B' : '#58C9F3', `${e.cls} ${e.conf.toFixed(2)}`);
+    else box(xy, sz, e.target && e.cls === 'swimmer' ? '#C8472C' : '#58ACF4', `${e.cls} ${e.conf.toFixed(2)}`);
   });
   /* HUD */
   g.strokeStyle = 'rgba(232,245,255,.28)'; g.lineWidth = dpr;
@@ -478,12 +478,12 @@ function drawFeed(cv, ft, big) {
   const bat = Math.max(0, Math.round(100 - (Math.min(t, d.total) / (p.endurance * 60)) * 78));
   const fs = (big ? 13 : 11) * dpr; g.font = `600 ${fs}px IBM Plex Mono, monospace`;
   const pill = (x, y, txt, col) => { const w = g.measureText(txt).width + 14 * dpr; g.fillStyle = 'rgba(6,24,38,.72)'; g.fillRect(x, y, w, fs + 10 * dpr); g.fillStyle = col || '#e8f5ff'; g.fillText(txt, x + 7 * dpr, y + fs + 2 * dpr); return w; };
-  let x = 10 * dpr; x += pill(x, 10 * dpr, `● REC T+${T.fmtDur(t)}`, '#FF6B6B') + 6 * dpr; x += pill(x, 10 * dpr, d.id) + 6 * dpr; pill(x, 10 * dpr, ps.mode.toUpperCase(), ps.mode === 'search' ? '#5fe0b5' : '#F5C542');
+  let x = 10 * dpr; x += pill(x, 10 * dpr, `● REC T+${T.fmtDur(t)}`, '#C8472C') + 6 * dpr; x += pill(x, 10 * dpr, d.id) + 6 * dpr; pill(x, 10 * dpr, ps.mode.toUpperCase(), ps.mode === 'search' ? '#5fe0b5' : '#F8DE3C');
   const rt = [`ALT ${p.alt} m`, `SPD ${ps.mode === 'landed' ? 0 : (ps.mode === 'search' ? p.v : p.v * 1.25).toFixed(0)} m/s`, `HDG ${Math.round(ps.hdg)}°`, `BAT ${bat}%`];
-  rt.forEach((s, k) => { const w = g.measureText(s).width + 14 * dpr; pill(W - w - 10 * dpr, 10 * dpr + k * (fs + 14 * dpr), s, k === 3 && bat < 30 ? '#FF6B6B' : null); });
+  rt.forEach((s, k) => { const w = g.measureText(s).width + 14 * dpr; pill(W - w - 10 * dpr, 10 * dpr + k * (fs + 14 * dpr), s, k === 3 && bat < 30 ? '#C8472C' : null); });
   const ll = mdl.toLL(ps.xy);
   pill(10 * dpr, H - fs - 20 * dpr, big ? `${ll[0].toFixed(5)} N  ${ll[1].toFixed(5)} E` : `${ll[0].toFixed(4)}, ${ll[1].toFixed(4)}`);
-  const mtxt = big ? `${T.CAM.model} @${T.CAM.imgsz} · 4K · GSD ${((p.fw / T.CAM.px) * 100).toFixed(1)} cm/px` : T.CAM.model; const mw = g.measureText(mtxt).width + 14 * dpr; pill(W - mw - 10 * dpr, H - fs - 20 * dpr, mtxt, '#58C9F3');
+  const mtxt = big ? `${T.CAM.model} @${T.CAM.imgsz} · 4K · GSD ${((p.fw / T.CAM.px) * 100).toFixed(1)} cm/px` : T.CAM.model; const mw = g.measureText(mtxt).width + 14 * dpr; pill(W - mw - 10 * dpr, H - fs - 20 * dpr, mtxt, '#58ACF4');
   if (!big) $('feed-mini-meta').textContent = `${ft.r.id} · ${d.id} · ${ps.mode} · ${esc(ft.r.locText || '')} · simulated camera with simulated detections`;
 }
 
@@ -491,7 +491,7 @@ function drawFeed(cv, ft, big) {
 function ensureMiniMap() {
   if (P.mini) return;
   P.mini = T.makeMap('c-minimap', { theme: 'dark', nav: false, scale: false, rotate: false, zoom: 12, attrib: false });
-  P.mini.on('tawq:ready', () => { T.ensureSource(P.mini, 'tr', T.FC([])); P.mini.addLayer({ id: 'tr', type: 'line', source: 'tr', paint: { 'line-color': '#58C9F3', 'line-width': 2 } }); T.ensureSource(P.mini, 'ar', T.FC([])); P.mini.addLayer({ id: 'ar', type: 'line', source: 'ar', paint: { 'line-color': '#F5C542', 'line-width': 1.5, 'line-dasharray': [3, 2] } }); });
+  P.mini.on('tawq:ready', () => { T.ensureSource(P.mini, 'tr', T.FC([])); P.mini.addLayer({ id: 'tr', type: 'line', source: 'tr', paint: { 'line-color': '#58ACF4', 'line-width': 2 } }); T.ensureSource(P.mini, 'ar', T.FC([])); P.mini.addLayer({ id: 'ar', type: 'line', source: 'ar', paint: { 'line-color': '#F8DE3C', 'line-width': 1.5, 'line-dasharray': [3, 2] } }); });
 }
 function renderConsole() {
   const sims = P.list.filter((r) => r.sim && (T.ACTIVE(r) || r.id === P.sel));
@@ -518,7 +518,7 @@ function renderConsole() {
 function drawCompass(h) {
   const s = $('compass'); let ticks = '';
   for (let a = 0; a < 360; a += 10) { const r1 = a % 30 ? 78 : 72, rr = (a * Math.PI) / 180; ticks += `<line x1="${100 + Math.sin(rr) * r1}" y1="${100 - Math.cos(rr) * r1}" x2="${100 + Math.sin(rr) * 84}" y2="${100 - Math.cos(rr) * 84}" stroke="#8fb3cf" stroke-width="${a % 30 ? 1 : 2}"/>`; if (!(a % 30)) ticks += `<text x="${100 + Math.sin(rr) * 96}" y="${104 - Math.cos(rr) * 96}" text-anchor="middle" font-size="10" fill="#8fb3cf" font-family="IBM Plex Mono">${a}</text>`; }
-  s.innerHTML = `<g transform="rotate(${-h} 100 100)">${ticks}<path d="M100 18 l5 10 h-10z" fill="#FF6B6B"/></g><circle cx="100" cy="100" r="26" fill="#e8f5ff"/><path d="M100 82 l9 26 -9 -5 -9 5z" fill="#061826"/><text x="100" y="150" text-anchor="middle" font-size="14" fill="#e8f5ff" font-family="IBM Plex Mono">${Math.round(h)}°</text>`;
+  s.innerHTML = `<g transform="rotate(${-h} 100 100)">${ticks}<path d="M100 18 l5 10 h-10z" fill="#C8472C"/></g><circle cx="100" cy="100" r="26" fill="#e8f5ff"/><path d="M100 82 l9 26 -9 -5 -9 5z" fill="#061826"/><text x="100" y="150" text-anchor="middle" font-size="14" fill="#e8f5ff" font-family="IBM Plex Mono">${Math.round(h)}°</text>`;
 }
 
 /* ---------- cases, stats, fleet ---------- */
@@ -533,12 +533,12 @@ function lineChart(id, pts, labels) {
   const max = Math.max(2, ...pts), pl = 28, pb = 22, pt = 10, n = pts.length;
   const x = (i) => pl + (i * (W - pl - 10)) / Math.max(1, n - 1), y = (v) => pt + (1 - v / max) * (H - pt - pb);
   const d = pts.map((v, i) => `${x(i)},${y(v)}`).join(' ');
-  s.innerHTML = [0, Math.round(max / 2), max].map((v) => `<line x1="${pl}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="#173e5c"/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#8fb3cf">${v}</text>`).join('') + `<polygon points="${x(0)},${y(0)} ${d} ${x(n - 1)},${y(0)}" fill="#2FA0C6" opacity=".2"/><polyline points="${d}" fill="none" stroke="#58C9F3" stroke-width="2.5"/>` + pts.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#061826" stroke="#58C9F3" stroke-width="2"/>`).join('') + labels.map((l, i) => (W < 420 && i % 2 ? '' : `<text x="${x(i)}" y="${H - 5}" text-anchor="middle" font-size="10" fill="#8fb3cf">${esc(l)}</text>`)).join('');
+  s.innerHTML = [0, Math.round(max / 2), max].map((v) => `<line x1="${pl}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" style="fill:var(--mut)">${v}</text>`).join('') + `<polygon points="${x(0)},${y(0)} ${d} ${x(n - 1)},${y(0)}" fill="#105EDD" opacity=".2"/><polyline points="${d}" fill="none" stroke="#58ACF4" stroke-width="2.5"/>` + pts.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#061826" stroke="#58ACF4" stroke-width="2"/>`).join('') + labels.map((l, i) => (W < 420 && i % 2 ? '' : `<text x="${x(i)}" y="${H - 5}" text-anchor="middle" font-size="10" style="fill:var(--mut)">${esc(l)}</text>`)).join('');
 }
 function barChart(id, vals, labels, color) {
   const [s, W, H] = svgSize(id); if (!W) return;
   const max = Math.max(1, ...vals), n = vals.length, bw = (W - 20) / n;
-  s.innerHTML = vals.map((v, i) => { const h = (v / max) * (H - 30); return `<rect x="${10 + i * bw + 2}" y="${H - 20 - h}" width="${Math.max(2, bw - 4)}" height="${Math.max(1, h)}" rx="2" fill="${color}" opacity="${v ? 1 : 0.3}"/>${v && bw > 14 ? `<text x="${10 + i * bw + bw / 2}" y="${H - 24 - h}" text-anchor="middle" font-size="10" fill="#8fb3cf">${v}</text>` : ''}${labels[i] != null && (bw > 18 || i % 3 === 0) ? `<text x="${10 + i * bw + bw / 2}" y="${H - 5}" text-anchor="middle" font-size="10" fill="#8fb3cf">${esc(labels[i])}</text>` : ''}`; }).join('');
+  s.innerHTML = vals.map((v, i) => { const h = (v / max) * (H - 30); return `<rect x="${10 + i * bw + 2}" y="${H - 20 - h}" width="${Math.max(2, bw - 4)}" height="${Math.max(1, h)}" rx="2" fill="${color}" opacity="${v ? 1 : 0.3}"/>${v && bw > 14 ? `<text x="${10 + i * bw + bw / 2}" y="${H - 24 - h}" text-anchor="middle" font-size="10" style="fill:var(--mut)">${v}</text>` : ''}${labels[i] != null && (bw > 18 || i % 3 === 0) ? `<text x="${10 + i * bw + bw / 2}" y="${H - 5}" text-anchor="middle" font-size="10" style="fill:var(--mut)">${esc(labels[i])}</text>` : ''}`; }).join('');
 }
 function renderStats(list) {
   const now = new Date(); now.setHours(0, 0, 0, 0);
@@ -548,19 +548,19 @@ function renderStats(list) {
   const c = {}; list.forEach((r) => (c[r.event] = (c[r.event] || 0) + 1));
   const rows = Object.entries(T.EVENTS).map(([k, e]) => ({ k, l: e.label, col: e.color, n: c[k] || 0 })).filter((x) => x.n);
   const [s, W, H] = svgSize('ch-donut'); const tot = rows.reduce((a, x) => a + x.n, 0);
-  if (W && tot) { const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 10; let a0 = -Math.PI / 2; s.innerHTML = rows.map((x) => { const a1 = a0 + (x.n / tot) * Math.PI * 2 - 0.05; const pth = `M${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)} A${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}`; a0 = a1 + 0.05; return `<path d="${pth}" fill="none" stroke="${x.col}" stroke-width="16" stroke-linecap="round"/>`; }).join('') + `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="28" font-weight="700" fill="#e8f5ff">${tot}</text><text x="${cx}" y="${cy + 22}" text-anchor="middle" font-size="11" fill="#8fb3cf">reports</text>`; }
+  if (W && tot) { const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 10; let a0 = -Math.PI / 2; s.innerHTML = rows.map((x) => { const a1 = a0 + (x.n / tot) * Math.PI * 2 - 0.05; const pth = `M${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)} A${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}`; a0 = a1 + 0.05; return `<path d="${pth}" fill="none" stroke="${x.col}" stroke-width="16" stroke-linecap="round"/>`; }).join('') + `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="28" font-weight="700" style="fill:var(--ink)">${tot}</text><text x="${cx}" y="${cy + 22}" text-anchor="middle" font-size="11" style="fill:var(--mut)">reports</text>`; }
   $('ch-donut-l').innerHTML = rows.map((x) => `<div><span><i style="background:${x.col}"></i>${esc(x.l)}</span><b>${Math.round((x.n / Math.max(1, tot)) * 100)}% · ${x.n}</b></div>`).join('');
   const resp = list.map((r) => { const u = (r.updates || []).find((x) => x.s === 'dispatched'); return u ? (u.t - r.createdAt) / 60000 : null; }).filter((x) => x != null);
   const bins = [0, 5, 10, 15, 20, 30, 45, 60], cnt = bins.map((b, i) => resp.filter((v) => v >= b && v < (bins[i + 1] ?? 1e9)).length);
-  barChart('ch-resp', cnt, bins.map((b, i) => (bins[i + 1] ? `${b}–${bins[i + 1]}` : `${b}+`)), '#2FA0C6');
-  const hrs = new Array(24).fill(0); list.forEach((r) => hrs[new Date(r.createdAt).getHours()]++); barChart('ch-hour', hrs, hrs.map((_, i) => String(i)), '#58C9F3');
+  barChart('ch-resp', cnt, bins.map((b, i) => (bins[i + 1] ? `${b}–${bins[i + 1]}` : `${b}+`)), '#105EDD');
+  const hrs = new Array(24).fill(0); list.forEach((r) => hrs[new Date(r.createdAt).getHours()]++); barChart('ch-hour', hrs, hrs.map((_, i) => String(i)), '#58ACF4');
   const bars = (id, obj, names) => { const mx = Math.max(1, ...Object.values(obj)); $(id).innerHTML = Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="row"><span>${esc(names[k] || k)}</span><span class="track"><i style="width:${(n / mx) * 100}%"></i></span><b>${n}</b></div>`).join(''); };
   const lc = {}; list.forEach((r) => { const l = (r.lang || '?').slice(0, 3).toLowerCase(); lc[l] = (lc[l] || 0) + 1; });
   bars('ch-lang', lc, { ar: 'Arabic', en: 'English', ur: 'Urdu', hi: 'Hindi', tl: 'Filipino', fil: 'Filipino', bn: 'Bengali', fr: 'French' });
   const ch = {}; list.forEach((r) => (ch[r.channel || 'other'] = (ch[r.channel || 'other'] || 0) + 1)); bars('ch-chan', ch, { app: 'App form', agent: 'AI chat', voice: 'Voice agent', elevenlabs: 'Voice call', form: 'Web form' });
   const out = { Active: list.filter(T.ACTIVE).length, Found: list.filter((r) => r.status === 'found').length, Closed: list.filter((r) => r.status === 'closed').length }; bars('ch-out', out, {});
   const found = list.filter((r) => r.status === 'found').length;
-  $('stat-kpis').innerHTML = [['life', '#5fe0b5', found, 'People found', 'all time'], ['crit', '#FF6B6B', list.length, 'Reports', 'all time'], ['clock', '#2FA0C6', resp.length ? Math.round(resp.reduce((a, b) => a + b, 0) / resp.length) + 'm' : '–', 'Avg report → launch', ''], ['drone', '#58C9F3', list.filter((r) => r.sim).length, 'Drone missions', ''], ['alert', '#F5C542', Object.keys(lc).length, 'Languages', '']].map(([i, c2, v, l, n]) => `<div class="kpi"><span class="ki" style="color:${c2};background:${c2}1f">${ico(i, 20)}</span><div><b>${v}</b><small>${l}</small><br><em>${n}</em></div></div>`).join('');
+  $('stat-kpis').innerHTML = [['life', '#5fe0b5', found, 'People found', 'all time'], ['crit', '#C8472C', list.length, 'Reports', 'all time'], ['clock', '#105EDD', resp.length ? Math.round(resp.reduce((a, b) => a + b, 0) / resp.length) + 'm' : '–', 'Avg report → launch', ''], ['drone', '#58ACF4', list.filter((r) => r.sim).length, 'Drone missions', '']].map(([i, c2, v, l, n]) => `<div class="kpi"><span class="ki" style="color:${c2};background:${c2}1f">${ico(i, 20)}</span><div><b>${v}</b><small>${l}</small><br><em>${n}</em></div></div>`).join('');
 }
 function renderFleet(list) {
   const inUse = new Map();
@@ -571,7 +571,7 @@ function renderFleet(list) {
 /* ---------- ElevenLabs voice agent ---------- */
 function renderVoice() {
   $('el-card').innerHTML = `<div class="card-h"><h2>Tawq voice agent</h2><span class="st-pill searching">ElevenLabs</span></div>
-  <dl class="kv"><dt>Agent</dt><dd>طَوْق – مساعد البلاغات البحرية</dd><dt>Agent ID</dt><dd class="mono" style="font-size:11px">${EL_AGENT}</dd><dt>Voice</dt><dd>Mona · warm, calm White Saudi</dd><dt>Speed / stability</dt><dd>0.92 · 0.65 (slow, steady)</dd><dt>Languages</dt><dd>Saudi Arabic (all dialects), MSA, English, Urdu, Hindi, Filipino, Bengali, French — auto-switch</dd><dt>App tools</dt><dd>set_location · use_my_location · set_incident · set_details · submit_report · add_info · get_report_status · go_to_screen</dd><dt>Call data</dt><dd>14 fields extracted after every call</dd></dl>
+  <dl class="kv"><dt>Agent</dt><dd>طَوْق – مساعد البلاغات البحرية</dd><dt>Agent ID</dt><dd class="mono" style="font-size:11px">${EL_AGENT}</dd><dt>Voice</dt><dd>Mona · warm, calm White Saudi</dd><dt>Speed / stability</dt><dd>0.92 · 0.65 (slow, steady)</dd><dt>Languages</dt><dd>Saudi Arabic (all dialects), MSA and English — auto-switch</dd><dt>App tools</dt><dd>set_location · use_my_location · set_incident · set_details · submit_report · add_info · get_report_status · go_to_screen</dd><dt>Call data</dt><dd>14 fields extracted after every call</dd></dl>
   <div class="btnrow"><a class="btn primary" style="display:inline-flex;align-items:center;text-decoration:none" href="https://elevenlabs.io/app/talk-to?agent_id=${EL_AGENT}" target="_blank" rel="noopener">Open voice test page</a><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#app">Try it in the app</a></div>
   <p class="fine">Inside the app the agent fills the report screen by screen through its tools. On the ElevenLabs test page there is no app, so its tools can't run there; calls still arrive here through “Import calls”.</p>`;
 }

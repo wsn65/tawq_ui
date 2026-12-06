@@ -1,7 +1,7 @@
 /* TAWQ core: shared store, priority scoring, search-planning maths, deterministic drone simulation. */
 {
 const T = window.TAWQ = {};
-T.PAL = { abyss: '#061826', steel: '#1C4E75', teal: '#2FA0C6', surf: '#58C9F3', mist: '#BDE5FF', yellow: '#F5C542', coral: '#FF6B6B' };
+T.PAL = { abyss: '#061826', steel: '#0B3075', teal: '#105EDD', surf: '#58ACF4', mist: '#CFE4FB', yellow: '#F8DE3C', coral: '#C8472C' };
 T.esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 T.num = (v, d) => { if (v == null || v === '') return d; const n = Number(v); return Number.isFinite(n) ? n : d; };
 T.clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -20,11 +20,11 @@ T.circlePoly = (lat, lon, r, n = 64) => { const pts = []; for (let i = 0; i <= n
 
 /* ---------- categories & priority ---------- */
 T.EVENTS = {
-  mob: { label: 'Man overboard', ar: 'سقوط من قارب', base: 50, color: '#FF6B6B' },
-  swimmer: { label: 'Missing swimmer', ar: 'سبّاح مفقود', base: 46, color: '#F5C542' },
-  diver: { label: 'Missing diver', ar: 'غوّاص مفقود', base: 42, color: '#58C9F3' },
-  boat: { label: 'Disabled boat', ar: 'قارب معطّل', base: 24, color: '#2FA0C6' },
-  jetski: { label: 'Jet ski', ar: 'جت سكي', base: 22, color: '#BDE5FF' },
+  mob: { label: 'Man overboard', ar: 'سقوط من قارب', base: 50, color: '#C8472C' },
+  swimmer: { label: 'Missing swimmer', ar: 'سبّاح مفقود', base: 46, color: '#F8DE3C' },
+  diver: { label: 'Missing diver', ar: 'غوّاص مفقود', base: 42, color: '#58ACF4' },
+  boat: { label: 'Disabled boat', ar: 'قارب معطّل', base: 24, color: '#105EDD' },
+  jetski: { label: 'Jet ski', ar: 'جت سكي', base: 22, color: '#CFE4FB' },
   other: { label: 'Other', ar: 'أخرى', base: 15, color: '#7FA3BF' }
 };
 T.STATUSES = ['new', 'confirmed', 'dispatched', 'searching', 'found', 'closed'];
