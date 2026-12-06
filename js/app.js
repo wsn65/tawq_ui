@@ -5,7 +5,7 @@ const EL_AGENT = 'agent_9601m93pzfx4ed4sgrchv1c2ysyp';
 const HOSTED = 'https://tawq.onrender.com/#app';
 const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
 const blankForm = () => ({ lat: null, lon: null, radius: 500, locText: '', locSource: null, event: null, text: '', people: 1, flotation: null, flTouched: false, minutes: null, contact: '', vulnerable: false, refs: '', summary: '' });
-const R = { lang: store('tawq.lang') || 'ar', screen: 'home', f: blankForm(), busy: false, mine: store('tawq.mine') || [], track: null, dict: null, tts: null, whereFrom: 'flow', locMsg: '' };
+const R = { lang: ['ar', 'en'].includes(store('tawq.lang')) ? store('tawq.lang') : 'ar', screen: 'home', f: blankForm(), busy: false, mine: store('tawq.mine') || [], track: null, dict: null, tts: null, whereFrom: 'flow', locMsg: '' };
 const V = { mode: 'idle', backend: null, conv: null, log: [], typed: '', dictBuf: '', reportId: null };
 const t = (k) => (I.s[R.lang] && I.s[R.lang][k]) || I.s.en[k] || k;
 const svg = (p, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -52,7 +52,6 @@ function home() {
       ${row({ tag: 'a', attrs: 'href="tel:911"', icon: IC.phone, bg: '#E5484D', title: '911', sub: t('emerg') })}
       ${row({ tag: 'a', attrs: 'href="tel:994"', icon: IC.phone, bg: '#1d1606', title: '994', sub: 'Border Guard · حرس الحدود' })}
     </div>
-    <div class="group"><label class="cell static"><span class="ci" style="background:#8E8E93">${svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', 18)}</span><span class="ct"><b>${esc(t('lang'))}</b></span><select id="langsel" class="cellsel" aria-label="${esc(t('lang'))}">${I.langs.map((l) => `<option value="${l.code}" ${l.code === R.lang ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></label></div>
     <p class="footnote">${esc(t('live'))}</p>
   </div></div>${nav('home')}`;
 }
@@ -76,17 +75,19 @@ function what() {
   return head(t('whatT'), 'where', 2) + `<div class="r-scroll"><div class="r-pad"><div class="group">${EVK.map((k) => `<button type="button" class="cell" data-ev="${k}" aria-pressed="${R.f.event === k}"><span class="ci" style="background:${EVC[k]}">${svg(IC[k], 20)}</span><span class="ct"><b>${esc(t('ev_' + k))}</b></span>${R.f.event === k ? `<span class="ccheck">${svg(IC.check, 20)}</span>` : `<span class="cchev">${svg(IC.chev, 16)}</span>`}</button>`).join('')}</div></div></div>`;
 }
 function details() {
-  const f = R.f, mins = [0, 5, 15, 30, 60, 120];
+  const f = R.f, mins = [0, 10, 30, 60];
   return head(t('detT'), 'what', 3) + `<div class="r-scroll"><div class="r-pad">
-    <div class="sec-h">${esc(t('whenT'))}</div><div class="chips">${mins.map((m) => `<button type="button" data-min="${m}" aria-pressed="${f.minutes === m}">${m === 0 ? esc(t('justNow')) : m + (m === 120 ? '+' : '') + ' ' + esc(t('minAgo'))}</button>`).join('')}</div>
+    <div class="sec-h">${esc(t('whenT'))}</div><div class="chips">${mins.map((m) => `<button type="button" data-min="${m}" aria-pressed="${f.minutes === m}">${m === 0 ? esc(t('justNow')) : m + (m === 60 ? '+' : '') + ' ' + esc(t('minAgo'))}</button>`).join('')}</div>
     <div class="group">
       <div class="cell static"><span class="ct"><b>${esc(t('people'))}</b></span><span class="stepper"><button type="button" data-ppl="-1" aria-label="−">−</button><i></i><button type="button" data-ppl="1" aria-label="+">+</button></span><span class="cv big">${f.people}</span></div>
       <div class="cell static col"><span class="ct"><b>${esc(t('flot'))}</b></span><div class="seg">${[['yes', true], ['no', false], ['unk', null]].map(([k, v]) => `<button type="button" data-fl="${k}" aria-pressed="${f.flTouched && f.flotation === v}">${esc(t(k))}</button>`).join('')}</div></div>
     </div>
+    <details class="moredet"${f.text || f.contact ? ' open' : ''}><summary>${esc(t('moreInfo'))} <small>${esc(t('optional'))}</small></summary>
     <div class="sec-h">${esc(t('describe'))} <small>${esc(t('optional'))}</small></div>
     <div class="group"><div class="cell static textmic"><textarea id="f-text" dir="auto" placeholder="${esc(t('describePh'))}">${esc(f.text)}</textarea>${R.dict ? `<button type="button" class="mic" id="fmic" aria-label="Microphone">${svg(IC.mic, 20)}</button>` : ''}</div></div>
     <div class="sec-h">${esc(t('contact'))} <small>${esc(t('optional'))}</small></div>
     <div class="group"><div class="cell static"><input id="f-contact" type="tel" dir="ltr" value="${esc(f.contact)}" placeholder="+966 5X XXX XXXX" aria-label="${esc(t('contact'))}"></div></div>
+    </details>
   </div></div><div class="bottombar"><button type="button" class="pbtn" id="toreview">${esc(t('review'))}</button></div>`;
 }
 function review() {
@@ -338,7 +339,7 @@ async function submitFlow() {
 /* ---------- voice agent ---------- */
 const AGENT_PROMPT = () => `You are طَوْق (Tawq), the calm voice assistant inside the Tawq maritime rescue app for Saudi Arabia's Red Sea and Gulf coasts. The person is usually frightened. Calm them, get the few facts rescuers need, and fill the app with your tools while they talk.
 Tone: calm, warm, slow; short sentences; one question at a time (two at most); a grounding phrase when distressed («أنا معك»، «خلنا نمشي خطوة خطوة»); never promise times or outcomes.
-Language: reply in the caller's language and dialect (default White Saudi Arabic; understand Najdi, Hijazi, Southern, Gulf, MSA, and Arabic–English mixing; switch fully to English, Urdu, Hindi, Filipino, Bengali or French if they use it). App language now: ${R.lang}.
+Language: reply in the caller's language and dialect (default White Saudi Arabic; understand Najdi, Hijazi, Southern, Gulf, MSA, and Arabic–English mixing; switch fully to English if they use it; the app supports Arabic and English only). App language now: ${R.lang}.
 Safety (once, early, if relevant): keep eyes on the person and point; don't enter the water; throw anything that floats; also call 911 (or Border Guard 994).
 Collect in order and call tools as you learn things: what happened → set_incident; where last seen → set_location (place_name and radius 100/500/1000/5000) or use_my_location if they are at the spot; minutes ago, people, child/non-swimmer, life jacket, clothing colours, nearby boats/buoys, contact → set_details (include summary_en).
 As soon as you know WHAT and roughly WHERE: one-sentence read-back, then submit_report immediately. Then read the report number slowly, say the team sees it now, keep collecting and use add_info. Use get_report_status if they ask what's happening.
@@ -355,7 +356,7 @@ const TOOL_DEFS = [
   ['go_to_screen', 'Show an app screen.', { screen: { type: 'string', enum: ['home', 'location', 'incident', 'details', 'review', 'my_reports'] } }, ['screen']]
 ];
 const vlog = (role, text) => { V.log.push({ role, text }); if (R.screen === 'voice') { const el = $('vlog'); if (el) { const d = document.createElement('div'); d.className = 'bub ' + (role === 'user' ? 'u' : role === 'sys' ? 'sys' : 'a'); d.dir = 'auto'; d.textContent = text; el.appendChild(d); el.scrollTop = el.scrollHeight; } } };
-const ELLANG = { ar: 'ar', en: 'en', ur: 'ur', hi: 'hi', tl: 'fil' };
+const ELLANG = { ar: 'ar', en: 'en' };
 async function startEleven() {
   const C = window.ElevenLabsClient && window.ElevenLabsClient.Conversation;
   if (!C) throw new Error('no sdk');

@@ -90,3 +90,11 @@ html[data-theme=dark] .phone .tabbar button{color:#a89f88}
 /* The missing-step message appears at the top, so it never covers the screen's main button. */
 .toast[data-kind=warn]{top:84px;bottom:auto;transform:translateX(-50%) translateY(calc(-100% - 120px))}
 .toast[data-kind=warn].show{transform:translateX(-50%) translateY(0)}
+
+/* Details step: the optional description and phone number sit behind one tap. */
+.phone .moredet{margin-top:18px}
+.phone .moredet summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-size:15px;font-weight:600;color:var(--tint);cursor:pointer;list-style:none}
+.phone .moredet summary::-webkit-details-marker{display:none}
+.phone .moredet summary::after{content:'';width:8px;height:8px;margin-inline-start:auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .18s ease}
+.phone .moredet[open] summary::after{transform:rotate(-135deg)}
+.phone .moredet summary small{font-weight:400;color:var(--label2)}
