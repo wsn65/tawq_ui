@@ -43,3 +43,49 @@ html[data-theme=dark] .phone{--y1:#EBC55A;--y2:#D2A93F;--tint:#EBC55A}
 html[data-theme=dark] .phone .sos-ic{box-shadow:none}
 html[data-theme=dark] .phone .tc-state{background:#2a2510;color:#EBC55A}
 html[data-theme=dark] .app-stage{background:radial-gradient(circle at 50% 0,#1d2b55,#07080f 72%)}
+
+/* ---------- Usability pass (ui-ux-pro-max: accessible & ethical for the app, data-dense dashboard for the portal) ---------- */
+
+/* Focus you can see: the old gold ring was ~2:1 on the cream screen; navy is well over 3:1. */
+.phone :focus-visible{outline:3px solid #2A4C9E;outline-offset:2px}
+html[data-theme=dark] .phone :focus-visible{outline-color:#EBC55A}
+/* Text fields drop their own outline, so the field's container shows focus instead. */
+.phone .cell:focus-within,.phone .typeto:focus-within,.phone .imsg:focus-within{box-shadow:inset 0 0 0 2px #2A4C9E}
+.phone .wsearch input:focus-visible{outline:3px solid #2A4C9E;outline-offset:0}
+html[data-theme=dark] .phone .cell:focus-within,html[data-theme=dark] .phone .typeto:focus-within,html[data-theme=dark] .phone .imsg:focus-within{box-shadow:inset 0 0 0 2px #EBC55A}
+
+/* Touch targets: 44 px minimum for everything a frightened thumb has to hit. */
+.phone .roundbtn{width:44px;height:44px}
+.phone .seg button,.phone .seg.mini button{min-height:44px;min-width:44px}
+.phone .chips button{min-height:44px}
+.phone .imsg input{min-height:40px}
+.phone .linkb{min-height:44px;padding-inline:8px}
+
+/* Tab bar labels were 10.5 px grey at ~3:1; now readable. */
+.phone .tabbar button{font-size:11.5px;color:#5f5f68}
+html[data-theme=dark] .phone .tabbar button{color:#a89f88}
+
+/* Sending: the button shows work in progress instead of just going grey. */
+.phone .pbtn .spin{display:inline-block;width:16px;height:16px;margin-inline-end:8px;vertical-align:-3px;border-radius:50%;border:2.5px solid currentColor;border-inline-end-color:transparent;animation:tawq-spin .8s linear infinite}
+@keyframes tawq-spin{to{transform:rotate(360deg)}}
+.phone .pbtn[aria-busy=true]{opacity:.85;cursor:progress}
+
+/* Missing-step message: navy so it reads as guidance, not as an error colour. */
+.toast[data-kind=warn]{background:#2A4C9E;color:#fff}
+
+/* Calm motion only; anyone who asks the system for less motion gets none. */
+.phone button,.phone a,.to-app,.tbtn,.btn,.side nav a{transition:background-color .18s ease,box-shadow .18s ease,transform .12s ease}
+@media (prefers-reduced-motion:reduce){
+  .phone .pbtn .spin{animation:none;border-inline-end-color:currentColor;opacity:.6}
+  .phone button,.phone a,.to-app,.tbtn,.btn,.side nav a{transition:none}
+}
+
+/* Portal: solid legend over the map (no frosted glass on top of map detail), and slightly larger dense controls. */
+.legend{background:rgba(255,255,255,.95);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tbtn,.btn{min-height:36px;font-size:13px}
+.seg button{min-height:36px;font-size:13px}
+.side nav a{min-height:40px}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+/* The missing-step message appears at the top, so it never covers the screen's main button. */
+.toast[data-kind=warn]{top:84px;bottom:auto;transform:translateX(-50%) translateY(calc(-100% - 120px))}
+.toast[data-kind=warn].show{transform:translateX(-50%) translateY(0)}

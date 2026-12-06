@@ -18,7 +18,7 @@ window.TAWQ_I18N = {
       people: 'عدد الأشخاص', flot: 'سترة نجاة؟', yes: 'نعم', no: 'لا', unk: 'لا أعرف', lastSeen: 'آخر ظهور (دقائق مضت)', loc: 'آخر موقع معروف', locNone: 'لم يُحدَّد بعد', pickMap: 'حدّد على الخريطة', pinT: 'اضغط على الخريطة لتحديد آخر موقع', ok: 'تم', cancel: 'إلغاء',
       contact: 'رقم التواصل', analyze: 'حلّل البلاغ', analyzing: 'جارٍ التحليل…', reviewT: 'راجع التفاصيل', reviewS: 'استخرجها طَوْق من بلاغك — عدّل أي خطأ قبل الإرسال.',
       f_event: 'الحادثة', f_target: 'المفقود', f_desc: 'الوصف', f_last: 'آخر ظهور', f_loc: 'الموقع', f_refs: 'أجسام مرجعية', f_people: 'الأشخاص', f_flot: 'سترة نجاة',
-      edit: 'تعديل', confirm: 'تأكيد وإرسال', sending: 'جارٍ الإرسال…', trackT: 'بلاغك', live: 'فريق الإنقاذ يرى بلاغك مباشرة', none: 'لا يوجد بلاغ من هذا الجهاز بعد.',
+      edit: 'تعديل', confirm: 'تأكيد وإرسال', needWhere: 'باقي خطوة: حدّد وين آخر مرة شفته', needWhat: 'باقي خطوة: اختر وش صار', sending: 'جارٍ الإرسال…', trackT: 'بلاغك', live: 'فريق الإنقاذ يرى بلاغك مباشرة', none: 'لا يوجد بلاغ من هذا الجهاز بعد.',
       st_new: 'استلام البلاغ', st_confirmed: 'تأكيد فريق الإنقاذ', st_dispatched: 'إطلاق الدرون', st_searching: 'البحث بالصور', st_found: 'تم العثور', st_closed: 'أُغلق البلاغ',
       addInfo: 'أضف معلومة للفريق', addPh: 'معلومة جديدة…', safety: 'ابقَ قرب هاتفك. لا تدخل الماء بنفسك. لوّح بشيء ملوّن إن رأيت الدرون.', team: 'رسائل الفريق', filed: 'تم إرسال البلاغ', minAgo: 'دقيقة', speak: 'استمع'
     },
@@ -32,7 +32,7 @@ window.TAWQ_I18N = {
       people: 'People involved', flot: 'Life jacket?', yes: 'Yes', no: 'No', unk: "Don't know", lastSeen: 'Last seen (minutes ago)', loc: 'Last known position', locNone: 'Not set yet', pickMap: 'Pick on map', pinT: 'Tap the map at the last known position', ok: 'Done', cancel: 'Cancel',
       contact: 'Contact number', analyze: 'Analyze report', analyzing: 'Analyzing…', reviewT: 'Check the details', reviewS: 'TAWQ extracted these from your report — fix anything wrong before sending.',
       f_event: 'Incident', f_target: 'Missing', f_desc: 'Description', f_last: 'Last seen', f_loc: 'Position', f_refs: 'Reference objects', f_people: 'People', f_flot: 'Life jacket',
-      edit: 'Edit', confirm: 'Confirm & send', sending: 'Sending…', trackT: 'Your report', live: 'The rescue team sees your report live', none: 'No report from this device yet.',
+      edit: 'Edit', confirm: 'Confirm & send', needWhere: 'One step left: mark where they were last seen', needWhat: 'One step left: choose what happened', sending: 'Sending…', trackT: 'Your report', live: 'The rescue team sees your report live', none: 'No report from this device yet.',
       st_new: 'Report received', st_confirmed: 'Confirmed by rescue team', st_dispatched: 'Drone launched', st_searching: 'Searching imagery', st_found: 'Person found', st_closed: 'Case closed',
       addInfo: 'Add information for the team', addPh: 'New information…', safety: 'Stay by your phone. Do not enter the water yourself. Wave something bright if you see the drone.', team: 'Team messages', filed: 'Report sent', minAgo: 'min', speak: 'Listen'
     },

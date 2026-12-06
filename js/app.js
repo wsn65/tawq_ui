@@ -100,7 +100,7 @@ function review() {
       ${line('f_people', String(f.people))}${line('f_flot', esc(fl))}
       ${f.text ? line('f_desc', esc(f.text)) : ''}
     </div><p class="footnote warnnote">${esc(t('safety'))}</p></div></div>
-    <div class="bottombar"><button type="button" class="pbtn sosbtn" id="submit" ${R.busy || f.lat == null || !f.event ? 'disabled' : ''}>${esc(R.busy ? t('sending') : t('confirm'))}</button></div>`;
+    <div class="bottombar"><button type="button" class="pbtn sosbtn" id="submit" ${R.busy ? 'disabled aria-busy="true"' : ''}>${R.busy ? '<span class="spin" aria-hidden="true"></span>' : ''}${esc(R.busy ? t('sending') : t('confirm'))}</button></div>`;
 }
 function voice() {
   const f = R.f, st = voiceStatus(), om = V.listen && V.mode === 'idle' ? 'listening' : V.mode;
@@ -325,6 +325,11 @@ async function createReport(lang, channel) {
   return rep;
 }
 async function submitFlow() {
+  if (R.busy) return;
+  const f = R.f;
+  // Keep the button usable and say what is missing, rather than a greyed-out button that explains nothing.
+  if (f.lat == null) { T.toast(t('needWhere'), 'warn'); go('where'); return; }
+  if (!f.event) { T.toast(t('needWhat'), 'warn'); go('what'); return; }
   R.busy = true; render();
   try { await createReport(R.lang, 'app'); R.f = blankForm(); R.busy = false; go('mine'); }
   catch (err) { R.busy = false; render(); T.toast('Could not send — check your connection and try again. Call 911 now.'); }
