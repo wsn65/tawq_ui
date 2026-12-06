@@ -1,58 +1,59 @@
-/* TAWQ brand layer: the colours of the طَوْق logo (gold disc, navy-and-white ring, yellow rope)
-   laid over the portal and the reporter app. Loaded last, so it only overrides. */
+/* TAWQ brand layer: the طَوْق palette (#F8DE3C yellow, #105EDD blue, #0B3075 navy, #58ACF4 sky,
+   #C8472C red, #412A1E brown, #FEFEFE white) over the portal and the reporter app. Loaded last, so it only overrides. */
 
 /* ---------- Rescue portal (light glass) ---------- */
 :root{
-  --gold:#D2A93F; --gold2:#E9C766; --gold3:#FBF1D2; --ring:#2A4C9E; --ring2:#5A7FD0; --night:#1B1F3B;
-  --ink:#1B1F3B; --mut:#5b6685; --sky:var(--ring); --sky2:var(--ring2); --navy:var(--night);
+  --gold:#F8DE3C; --gold2:#FBE98A; --gold3:#FEF8D8; --ring:#105EDD; --ring2:#58ACF4; --night:#0B3075;
+  --ink:#0B3075; --mut:#46587e; --sky:var(--ring); --sky2:var(--ring2); --navy:var(--night);
   --surf:var(--ring); --teal:var(--ring); --steel:var(--ring); --yellow:var(--gold);
+  --brown:#412A1E; --coral:#C8472C; --white:#FEFEFE;
 }
-html,body{background:#ecebe6}
+html,body{background:#eef3fb}
 body{background:
   radial-gradient(55% 45% at 10% 0%,rgba(255,255,255,.95),transparent 70%),
-  radial-gradient(45% 55% at 100% 100%,rgba(210,169,63,.22),transparent 70%),
-  radial-gradient(45% 55% at 0% 100%,rgba(42,76,158,.16),transparent 70%),
-  linear-gradient(160deg,#e6e9f3 0%,#f4f3ee 45%,#f7f4ea 70%,#e9e6dc 100%) fixed}
-.card-h h2::before{box-shadow:0 0 0 4px rgba(42,76,158,.14)}
-.side nav a{color:#34406a}
-.side nav a[aria-current=page]{box-shadow:0 4px 14px rgba(27,31,59,.10),inset 3px 0 0 var(--gold)}
+  radial-gradient(45% 55% at 100% 100%,rgba(248,222,60,.22),transparent 70%),
+  radial-gradient(45% 55% at 0% 100%,rgba(16,94,221,.16),transparent 70%),
+  linear-gradient(160deg,#e6eefa 0%,#f5f8fd 45%,#fefefe 70%,#e9f0fb 100%) fixed}
+.card-h h2::before{box-shadow:0 0 0 4px rgba(16,94,221,.14)}
+.side nav a{color:#0B3075}
+.side nav a[aria-current=page]{box-shadow:0 4px 14px rgba(11,48,117,.10),inset 3px 0 0 var(--gold)}
 .logo{gap:12px}
-.logo img{width:42px;height:42px;flex:none;filter:drop-shadow(0 3px 8px rgba(160,120,20,.28))}
+.logo img{width:42px;height:42px;flex:none;filter:drop-shadow(0 3px 8px rgba(11,48,117,.28))}
 .logo b{letter-spacing:.12em}
-.to-app{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--night);box-shadow:0 6px 16px rgba(170,130,30,.32)}
-.card,.kpi,.c-panel{box-shadow:0 10px 30px rgba(27,31,59,.08),inset 0 1px 0 rgba(255,255,255,.95)}
+.to-app{background:var(--gold);color:var(--brown);box-shadow:0 6px 16px rgba(190,160,0,.32)}
+.card,.kpi,.c-panel{box-shadow:0 10px 30px rgba(11,48,117,.08),inset 0 1px 0 rgba(255,255,255,.95)}
 .dropdown button:hover{background:var(--gold3)}
 
 /* ---------- Reporter app ---------- */
-.app-stage{background:radial-gradient(circle at 50% 0,#2A4C9E,#10142B 72%)}
-.back-portal{color:#F3E2B0;border-color:rgba(210,169,63,.55)}
+.app-stage{background:radial-gradient(circle at 50% 0,#105EDD,#0B3075 72%)}
+.back-portal{color:#FEF8D8;border-color:rgba(248,222,60,.55)}
 .phone{
-  --y1:#EBC55A; --y2:#D2A93F; --y3:#FBF1D2; --yd:#1B1F3B; --tint:#8A6512;
-  --steel:#2A4C9E; --yellow:#D2A93F; --bg:#FAF7EE; --ink:#1B1F3B;
+  --y1:#F8DE3C; --y2:#F8DE3C; --y3:#FEF8D8; --yd:#412A1E; --red:#C8472C; --tint:#105EDD;
+  --steel:#105EDD; --yellow:#F8DE3C; --bg:#F5F8FD; --ink:#0B3075;
 }
 .phone .lt h1{display:flex;align-items:center;gap:10px}
-.phone .lt-logo{width:46px;height:46px;flex:none;filter:drop-shadow(0 4px 10px rgba(160,120,20,.3))}
-.phone .sos{background:linear-gradient(135deg,#EDCF77 0%,#D2A93F 100%);box-shadow:0 12px 28px rgba(170,130,30,.32),inset 0 1px 0 rgba(255,255,255,.55)}
-.phone .sos-ic{background:#2A4C9E;color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.9)}
-.phone .sos .ct small{color:#3b2f10}
-.phone .pbtn.sosbtn{background:linear-gradient(135deg,#EDCF77,#D2A93F);box-shadow:0 8px 20px rgba(170,130,30,.32)}
-.phone .tawqcard{border-color:#EFDDA6;background:radial-gradient(120% 160% at 100% 0%,#FBF1D2 0%,#fff 58%);box-shadow:0 10px 28px rgba(170,130,30,.12)}
+.phone .lt-logo{width:46px;height:46px;flex:none;filter:drop-shadow(0 4px 10px rgba(11,48,117,.3))}
+.phone .sos{background:linear-gradient(135deg,#FBE98A 0%,#F8DE3C 100%);box-shadow:0 12px 28px rgba(190,160,0,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+.phone .sos-ic{background:#105EDD;color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.9)}
+.phone .sos .ct small{color:#412A1E}
+.phone .pbtn.sosbtn{background:linear-gradient(135deg,#FBE98A,#F8DE3C);box-shadow:0 8px 20px rgba(190,160,0,.32)}
+.phone .tawqcard{border-color:#F3E7A0;background:radial-gradient(120% 160% at 100% 0%,#FEF8D8 0%,#fff 58%);box-shadow:0 10px 28px rgba(190,160,0,.12)}
 .phone .tawqcard .ct{padding-inline-end:84px}
-.phone .tc-state{top:12px;padding:3px 9px;border-radius:999px;background:#FBF1D2;color:#7a5a10}
-html[data-theme=dark] .phone{--y1:#EBC55A;--y2:#D2A93F;--tint:#EBC55A}
+.phone .tc-state{top:12px;padding:3px 9px;border-radius:999px;background:#FEF8D8;color:#412A1E}
+html[data-theme=dark] .phone{--y1:#F8DE3C;--y2:#F8DE3C;--tint:#F8DE3C}
 html[data-theme=dark] .phone .sos-ic{box-shadow:none}
-html[data-theme=dark] .phone .tc-state{background:#2a2510;color:#EBC55A}
-html[data-theme=dark] .app-stage{background:radial-gradient(circle at 50% 0,#1d2b55,#07080f 72%)}
+html[data-theme=dark] .phone .tc-state{background:#2a2510;color:#F8DE3C}
+html[data-theme=dark] .app-stage{background:radial-gradient(circle at 50% 0,#0B3075,#050d1f 72%)}
 
 /* ---------- Usability pass (ui-ux-pro-max: accessible & ethical for the app, data-dense dashboard for the portal) ---------- */
 
 /* Focus you can see: the old gold ring was ~2:1 on the cream screen; navy is well over 3:1. */
-.phone :focus-visible{outline:3px solid #2A4C9E;outline-offset:2px}
-html[data-theme=dark] .phone :focus-visible{outline-color:#EBC55A}
+.phone :focus-visible{outline:3px solid #105EDD;outline-offset:2px}
+html[data-theme=dark] .phone :focus-visible{outline-color:#F8DE3C}
 /* Text fields drop their own outline, so the field's container shows focus instead. */
-.phone .cell:focus-within,.phone .typeto:focus-within,.phone .imsg:focus-within{box-shadow:inset 0 0 0 2px #2A4C9E}
-.phone .wsearch input:focus-visible{outline:3px solid #2A4C9E;outline-offset:0}
-html[data-theme=dark] .phone .cell:focus-within,html[data-theme=dark] .phone .typeto:focus-within,html[data-theme=dark] .phone .imsg:focus-within{box-shadow:inset 0 0 0 2px #EBC55A}
+.phone .cell:focus-within,.phone .typeto:focus-within,.phone .imsg:focus-within{box-shadow:inset 0 0 0 2px #105EDD}
+.phone .wsearch input:focus-visible{outline:3px solid #105EDD;outline-offset:0}
+html[data-theme=dark] .phone .cell:focus-within,html[data-theme=dark] .phone .typeto:focus-within,html[data-theme=dark] .phone .imsg:focus-within{box-shadow:inset 0 0 0 2px #F8DE3C}
 
 /* Touch targets: 44 px minimum for everything a frightened thumb has to hit. */
 .phone .roundbtn{width:44px;height:44px}
@@ -71,7 +72,7 @@ html[data-theme=dark] .phone .tabbar button{color:#a89f88}
 .phone .pbtn[aria-busy=true]{opacity:.85;cursor:progress}
 
 /* Missing-step message: navy so it reads as guidance, not as an error colour. */
-.toast[data-kind=warn]{background:#2A4C9E;color:#fff}
+.toast[data-kind=warn]{background:#105EDD;color:#fff}
 
 /* Calm motion only; anyone who asks the system for less motion gets none. */
 .phone button,.phone a,.to-app,.tbtn,.btn,.side nav a{transition:background-color .18s ease,box-shadow .18s ease,transform .12s ease}
